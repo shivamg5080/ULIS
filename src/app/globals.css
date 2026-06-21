@@ -1,26 +1,129 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm amber light theme */
+  --background: #faf8f4; /* warm paper */
+  --foreground: #1c1917; /* stone-900 */
+  --muted: #78716c; /* stone-500 */
+
+  --primary: #d97706; /* amber-600 */
+  --primary-foreground: #ffffff;
+  --accent: #f59e0b; /* amber-500 */
+
+  --card: #ffffff;
+  --card-border: rgba(28, 25, 23, 0.08);
+  --glow: rgba(217, 119, 6, 0.28);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-color: var(--background);
+  /* Warm amber glow at top, soft second wash bottom-right */
+  background-image:
+    radial-gradient(70% 50% at 50% -10%, rgba(245, 158, 11, 0.12) 0%, transparent 65%),
+    radial-gradient(45% 45% at 100% 100%, rgba(249, 115, 22, 0.07) 0%, transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.011em;
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.22);
+  color: #1c1917;
+}
+
+/* ---- Reusable design utilities ---- */
+@layer utilities {
+  .glass {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+  }
+
+  .glow-border {
+    box-shadow:
+      0 1px 2px rgba(28, 25, 23, 0.05),
+      0 16px 44px -24px rgba(217, 119, 6, 0.22);
+  }
+
+  /* Amber→orange gradient text for headlines */
+  .text-gradient {
+    background: linear-gradient(100deg, #f59e0b 0%, #f97316 60%, #ea580c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glow-text {
+    text-shadow: none;
+  }
+
+  .text-muted {
+    color: var(--muted);
+  }
+}
+
+/* ---- Print styles (Strategy Report → PDF) ---- */
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+  }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  .report,
+  .report * {
+    color: #111111 !important;
+  }
+  .report {
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .report .border-card-border,
+  .report [class*="border-"] {
+    border-color: #dddddd !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 120, 40, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 120, 40, 0.42);
 }
